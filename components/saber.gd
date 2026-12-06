@@ -4,27 +4,29 @@ extends ColorRect
 
 var current_intensity: float = 0.0
 
+
 func _process(delta: float) -> void:
-    if current_intensity > 0:
-        current_intensity -= decay_speed * delta
-        current_intensity = max(current_intensity, 0.0)
-        
-        # Update opacity based on intensity
-        var _material = self.material as ShaderMaterial
-        if _material:
-            _material.set_shader_parameter("intensity", current_intensity)
-    else:
-        pass
-        visible = false
+	if current_intensity > 0:
+		current_intensity -= decay_speed * delta
+		current_intensity = max(current_intensity, 0.0)
+
+		# Update opacity based on intensity
+		var shader_mat := self.material as ShaderMaterial
+		if shader_mat:
+			shader_mat.set_shader_parameter("intensity", current_intensity)
+	else:
+		visible = false
+
 
 func hit(p_color: Color = Color.WHITE) -> void:
-    visible = true
-    current_intensity = 2.0 # Start bright
-    
-    var _material = self.material as ShaderMaterial
-    if _material:
-        _material.set_shader_parameter("base_color", p_color)
-        _material.set_shader_parameter("intensity", current_intensity)
+	visible = true
+	current_intensity = 2.0  # Start bright
+
+	var shader_mat := self.material as ShaderMaterial
+	if shader_mat:
+		shader_mat.set_shader_parameter("base_color", p_color)
+		shader_mat.set_shader_parameter("intensity", current_intensity)
+
 
 func _on_note_hit_target(_note_data: NoteData) -> void:
-  hit()
+	hit()

@@ -1,5 +1,6 @@
 class_name TimeUtils
 
+
 static func format_seconds(seconds_input: float) -> String:
 	var negative = ""
 	if seconds_input < 0.0:

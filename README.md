@@ -1,20 +1,71 @@
 # Piano Visualizer
 
+A Godot 4.7 falling-notes piano visualizer with MIDI parsing, synchronized audio playback, an 88-key keyboard layout, custom shaders, GPU hit particles, and Godot Movie Maker video export.
+
 ## Requirements
-- ffmpeg installed
 
-## Recording with Godot movie maker
+- [Godot Engine 4.7+](https://godotengine.org/download/) (Standard / GDScript)
+- [Git LFS](https://git-lfs.com/) (for audio and image assets)
+- `ffmpeg` (optional, for converting Movie Maker frames/AVI to MP4/MOV)
+- `gdtoolkit` (optional, for linting/formatting: `pip install gdtoolkit`)
 
-1. Make sure that project settings are correctly set to PNG. This allows for loseless frame captures.
-[Project Settings](./project.godot)
-`movie_writer/movie_file="/Users/dijksmel/projects/piano-visualizer/output/output.png"`
-2. Run the movie maker to capture frames.
-3. Use ffmpeg to convert the PNG frames to a video file.
-  - For mp4: 
-  `ffmpeg -framerate 60 -i output/output%08d.png -c:v libx264 -preset veryslow -crf 15 -pix_fmt yuv420p output/output.mp4`
-  - For .mov: 
-  `ffmpeg -framerate 60 -i output/output%08d.png -c:v prores_ks -profile:v 3 -vendor apl0 -pix_fmt yuv422p10le output/output.mov`
-  - From .avi to .mp4:
-  `ffmpeg -i output/output.avi -c:v copy -c:a copy output/output.mp4`
-  - From .avi to share on whatsapp (.mp4):
-  `ffmpeg -i output/output.avi -c:v libx264 -profile:v main -level 3.1 -preset medium -crf 23 -c:a aac -b:a 128k -movflags +faststart -pix_fmt yuv420p output/output.mp4`
+## Quick Start
+
+1. Clone with Git LFS assets:
+   ```bash
+   git clone https://github.com/melledijkstra/piano_visualizer.git
+   cd piano_visualizer
+   git lfs pull
+   ```
+2. Open `project.godot` in Godot 4.7+ and run the main scene (`render.tscn`).
+3. To pick a MIDI file via file dialog, run `settings.tscn`.
+
+## Architecture
+
+| Component | Responsibility |
+| :--- | :--- |
+| `midi_preprocessor.gd` | Flattens multi-track MIDI events into chronological `NoteData` entries with tempo handling |
+| `song_data.gd` / `note_data.gd` | Domain models for parsed songs, pitches, durations, and key names |
+| `midi_sequencer.gd` | Playback clock (`current_time`, play/pause, scrubbing); emits `song_loaded` and `time_updated` |
+| `note_field.gd` | Spawns, positions, and cleans up falling `NoteNode` instances aligned to the keyboard |
+| `components/keyboard.gd` | Renders the 88-key piano (A0–C8) and exposes key X-positions and widths |
+| `particle_manager.gd` | Spawns GPU particle bursts when notes hit the keyboard |
+| `audio_player.gd` | Syncs audio playback with `MIDISequencer` |
+| `hud.gd` | Displays speed, time, note counter, and playback controls (auto-hidden in Movie Maker mode) |
+
+## Testing & Linting
+
+Run headless tests (exits `0` on pass, `1` on failure):
+
+```bash
+godot --headless res://tests/test_runner.tscn
+```
+
+Format and lint GDScript files:
+
+```bash
+gdformat *.gd components/*.gd globals/*.gd tests/*.gd _debug/*.gd
+gdlint .
+```
+
+## Recording with Godot Movie Maker
+
+1. Configure `movie_writer/movie_file` in [Project Settings](./project.godot) (defaults to `res://output/output.avi`; use `res://output/output.png` for lossless PNG frame captures).
+2. Run Godot with Movie Maker enabled (`--write-movie output/output.avi` or via the editor Movie Maker button). Nodes in the `hidden_from_movie` group (`HUD`, `DebugMenu`) are automatically removed.
+3. Convert with `ffmpeg`:
+   - PNG frames to high-quality `.mp4`:
+     ```bash
+     ffmpeg -framerate 60 -i output/output%08d.png -c:v libx264 -preset veryslow -crf 15 -pix_fmt yuv420p output/output.mp4
+     ```
+   - PNG frames to ProRes `.mov`:
+     ```bash
+     ffmpeg -framerate 60 -i output/output%08d.png -c:v prores_ks -profile:v 3 -vendor apl0 -pix_fmt yuv422p10le output/output.mov
+     ```
+   - `.avi` to `.mp4` (stream copy):
+     ```bash
+     ffmpeg -i output/output.avi -c:v copy -c:a copy output/output.mp4
+     ```
+   - `.avi` to WhatsApp-compatible `.mp4`:
+     ```bash
+     ffmpeg -i output/output.avi -c:v libx264 -profile:v main -level 3.1 -preset medium -crf 23 -c:a aac -b:a 128k -movflags +faststart -pix_fmt yuv420p output/output.mp4
+     ```
