@@ -4,6 +4,7 @@ var selected_file: String = ""
 
 @onready var scene_switcher = $SceneSwitcher
 
+
 func _on_file_dialog_file_selected(path: String) -> void:
 	selected_file = path
 	print("Selected file: ", selected_file)

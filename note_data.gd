@@ -12,6 +12,7 @@ var duration: float
 ## The velocity of this note | 0-1 range
 var velocity: float
 
+
 func setup(p_pitch: int, p_start_time: float, p_end_time: float, p_velocity: float) -> NoteData:
 	self.pitch = p_pitch
 	self.start_time = p_start_time
@@ -20,15 +21,19 @@ func setup(p_pitch: int, p_start_time: float, p_end_time: float, p_velocity: flo
 	self.velocity = p_velocity
 	return self
 
+
 func key_name() -> String:
 	var octave: int = self.get_octave()
 	var key_index = self.pitch % Globals.NOTES_IN_OCTAVE
 	return "%s%d" % [Globals.NOTE_NAMES[key_index], octave]
 
+
 func get_octave() -> int:
 	return floor((self.pitch - Globals.NOTES_IN_OCTAVE) / Globals.NOTES_IN_OCTAVE)
 
+
 func _to_string() -> String:
-	return "NoteData(pitch=%d, key=%s, start_time=%.2f, end_time=%.2f, duration=%.2f, velocity=%.2f)" % [
-		pitch, self.key_name(), start_time, end_time, duration, velocity
-	]
+	return (
+		"NoteData(pitch=%d, key=%s, start_time=%.2f, end_time=%.2f, duration=%.2f, velocity=%.2f)"
+		% [pitch, self.key_name(), start_time, end_time, duration, velocity]
+	)
