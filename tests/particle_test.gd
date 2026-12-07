@@ -47,7 +47,10 @@ func test_fire_particles_scene_configuration() -> void:
 			"Fire ParticleProcessMaterial should be local_to_scene"
 		)
 		_expect_true(proc_mat.spread > 0.0, "Fire particles should have non-zero spread")
-		_expect_true(proc_mat.damping_max > 0.0, "Fire particles should have air damping")
+		_expect_true(
+			proc_mat.turbulence_noise_strength > 0.0,
+			"Fire particles should have positive turbulence strength"
+		)
 		_expect_true(proc_mat.scale_curve != null, "Fire particles should have a scale_curve")
 		_expect_true(proc_mat.color_ramp != null, "Fire particles should have a color_ramp")
 		_expect_true(proc_mat.alpha_curve != null, "Fire particles should have an alpha_curve")

@@ -37,7 +37,7 @@ point_count = 4
 curve = SubResource("Curve_scale")
 
 [sub_resource type="Curve" id="Curve_turb_life"]
-_data = [Vector2(0, 0.1), 0.0, 1.4, 0, 0, Vector2(0.45, 0.75), 0.9, 0.9, 0, 0, Vector2(1, 1), 0.3, 0.0, 0, 0]
+_data = [Vector2(0, 0.35), 0.0, 3.0, 0, 0, Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_turb_life"]
@@ -45,16 +45,14 @@ curve = SubResource("Curve_turb_life")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d5vvg"]
 resource_local_to_scene = true
-lifetime_randomness = 0.4
+lifetime_randomness = 0.35
 emission_shape = 3
 emission_box_extents = Vector3(10, 2, 1)
 direction = Vector3(0, -1, 0)
-spread = 18.0
-initial_velocity_min = 200.0
-initial_velocity_max = 420.0
-gravity = Vector3(0, -360, 0)
-damping_min = 2.0
-damping_max = 8.0
+spread = 5.0
+initial_velocity_min = 220.0
+initial_velocity_max = 440.0
+gravity = Vector3(0, -420, 0)
 scale_min = 0.25
 scale_max = 0.9
 scale_curve = SubResource("CurveTexture_scale")
@@ -63,23 +61,23 @@ alpha_curve = SubResource("CurveTexture_alpha")
 hue_variation_min = -0.07
 hue_variation_max = 0.07
 turbulence_enabled = true
-turbulence_noise_strength = 4.5
-turbulence_noise_scale = 7.0
-turbulence_noise_speed = Vector3(0, 1.8, 0.5)
-turbulence_noise_speed_random = 0.65
-turbulence_influence_min = 0.04
-turbulence_influence_max = 0.11
+turbulence_noise_strength = 2.0
+turbulence_noise_scale = 9.0
+turbulence_noise_speed = Vector3(0, 1.4, 0.5)
+turbulence_noise_speed_random = 0.4
+turbulence_influence_min = 0.09
+turbulence_influence_max = 0.15
 turbulence_influence_over_life = SubResource("CurveTexture_turb_life")
 
 [node name="FireParticles" type="GPUParticles2D"]
 material = SubResource("CanvasItemMaterial_fire")
 emitting = false
-amount = 120
+amount = 140
 texture = SubResource("GradientTexture2D_glow")
 lifetime = 2.0
 one_shot = true
-explosiveness = 0.55
-randomness = 0.35
+explosiveness = 0.65
+randomness = 0.25
 fixed_fps = 60
-visibility_rect = Rect2(-225, -650, 450, 650)
+visibility_rect = Rect2(-300, -650, 600, 650)
 process_material = SubResource("ParticleProcessMaterial_d5vvg")
