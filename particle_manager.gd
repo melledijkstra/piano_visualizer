@@ -2,7 +2,7 @@ extends Node
 
 # -- Configuration --
 @export var particle_scene: PackedScene = preload("res://components/note_hit_particles.tscn")
-@export var lateral_draft_range: float = 35.0
+@export var lateral_draft_range: float = 45.0
 @export var buoyancy_variation: float = 0.15
 @export var turbulence_lateral_speed_range: float = 1.2
 @export var turbulence_upward_speed_min: float = 1.2
