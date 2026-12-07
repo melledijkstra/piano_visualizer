@@ -32,11 +32,12 @@ func test_fire_particles_scene_configuration() -> void:
 	if particles == null:
 		return
 
-	_expect_true(particles.texture != null, "Fire particles should have a soft glow texture")
-	var canvas_mat := particles.material as CanvasItemMaterial
+	_expect_true(particles.texture != null, "Fire particles should have a ribbon texture")
+	_expect_true(particles.trail_enabled, "Fire particles should enable ribbon trails")
+	var shader_mat := particles.material as ShaderMaterial
 	_expect_true(
-		canvas_mat != null and canvas_mat.blend_mode == CanvasItemMaterial.BLEND_MODE_ADD,
-		"Fire particles should use additive CanvasItemMaterial"
+		shader_mat != null and shader_mat.shader != null,
+		"Fire particles should use an additive fire trail ShaderMaterial"
 	)
 
 	var proc_mat := particles.process_material as ParticleProcessMaterial
