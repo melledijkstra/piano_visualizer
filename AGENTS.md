@@ -26,6 +26,8 @@ xvfb-run -a -s "-screen 0 1920x1080x24" godot --write-movie output/render.avi --
 ffmpeg -y -i output/render.avi -c:v libx264 -preset medium -crf 18 -c:a aac -b:a 192k -movflags +faststart -pix_fmt yuv420p output/render.mp4
 ```
 
+- **Visual change evidence (remote / Antigravity sessions):** After any visual change (particles, shaders, notes, keyboard, layout), always generate an image or MP4 video via Movie Maker + `ffmpeg` and present it to the user as an artifact (and attach visual evidence to PRs).
+
 ## Architecture & Scene Signal Flow
 
 Runtime orchestration is wired via signals in `render.tscn` (the main scene, `uid://cnsjr0nnq4dun`):

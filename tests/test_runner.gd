@@ -2,6 +2,7 @@ extends Node
 
 const TEST_SUITES: Array[String] = [
 	"res://tests/midi_test.gd",
+	"res://tests/particle_test.gd",
 ]
 
 
