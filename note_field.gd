@@ -32,6 +32,22 @@ func _ready() -> void:
 	_update_target_y()
 	if debug:
 		setup_debug_line()
+	if keyboard and not keyboard.is_node_ready():
+		await keyboard.ready
+	queue_redraw()
+
+
+func _draw() -> void:
+	if keyboard == null or not keyboard.has_method("get_lane_guide_positions"):
+		return
+	var guides: Array[Dictionary] = keyboard.get_lane_guide_positions()
+	for guide in guides:
+		var x: float = guide["x"]
+		var is_octave: bool = guide["is_octave"]
+		var line_color := (
+			Color(0.42, 0.74, 1.0, 0.11) if is_octave else Color(0.30, 0.55, 0.92, 0.05)
+		)
+		draw_line(Vector2(x, 0.0), Vector2(x, target_y), line_color, 1.0)
 
 
 func _on_time_updated(_current_time: float) -> void:
@@ -145,6 +161,7 @@ func _update_target_y() -> void:
 		target_y -= keyboard.size.y
 	if target_debug_node:
 		target_debug_node.position.y = target_y
+	queue_redraw()
 
 
 func _on_song_loaded(song_data: Song) -> void:

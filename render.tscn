@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cnsjr0nnq4dun"]
+[gd_scene load_steps=23 format=3 uid="uid://cnsjr0nnq4dun"]
 
 [ext_resource type="Script" uid="uid://bli33xbldhf30" path="res://render.gd" id="1_sfvfi"]
 [ext_resource type="Script" uid="uid://cqkrdnm17l7a3" path="res://midi_sequencer.gd" id="2_sfvfi"]
@@ -21,11 +21,28 @@
 background_mode = 3
 sky = SubResource("Sky_sfvfi")
 sky_custom_fov = 25.5
-glow_levels/1 = 10.0
-glow_intensity = 2.0
-glow_bloom = 0.1
-adjustment_brightness = 1.3
-adjustment_contrast = 1.5
+glow_enabled = true
+glow_levels/1 = 0.0
+glow_levels/2 = 0.35
+glow_levels/3 = 0.75
+glow_levels/4 = 0.45
+glow_levels/5 = 0.2
+glow_intensity = 0.7
+glow_strength = 0.9
+glow_bloom = 0.04
+glow_blend_mode = 1
+glow_hdr_threshold = 0.95
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 0.62, 1)
+colors = PackedColorArray(0.012, 0.018, 0.048, 1, 0.022, 0.042, 0.105, 1, 0.055, 0.115, 0.245, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 64
+height = 512
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
 
 [sub_resource type="Gradient" id="Gradient_1bvp3"]
 offsets = PackedFloat32Array(0, 0.868, 1)
@@ -65,7 +82,7 @@ environment = SubResource("Environment_sfvfi")
 [node name="BackgroundLayer" type="CanvasLayer" parent="."]
 layer = -1
 
-[node name="Background" type="ColorRect" parent="BackgroundLayer"]
+[node name="Background" type="TextureRect" parent="BackgroundLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -73,7 +90,8 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
 metadata/_edit_lock_ = true
 
 [node name="MIDISequencer" type="Node" parent="."]
@@ -194,6 +212,7 @@ offset_bottom = 927.0
 [node name="VisualKeyboard" type="Control" parent="."]
 unique_name_in_owner = true
 top_level = true
+z_index = 10
 custom_minimum_size = Vector2(1920, 150)
 layout_mode = 3
 anchors_preset = 2
@@ -203,7 +222,6 @@ offset_top = -152.0
 offset_right = 1920.0
 grow_vertical = 0
 script = ExtResource("3_rfujs")
-white_key_color = Color(0.5409904, 0.54099053, 0.5409902, 1)
 metadata/_edit_lock_ = true
 
 [node name="TestFireParticles" parent="." instance=ExtResource("11_wy15a")]
@@ -229,3 +247,4 @@ script = ExtResource("12_c34ba")
 [connection signal="finished" from="NoteField" to="." method="_on_finish"]
 [connection signal="note_hit_target" from="NoteField" to="HUD" method="_on_note_hit_target"]
 [connection signal="note_hit_target" from="NoteField" to="ParticleManager" method="_on_note_hit_target"]
+[connection signal="note_hit_target" from="NoteField" to="VisualKeyboard" method="_on_note_hit_target"]
