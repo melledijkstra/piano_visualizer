@@ -15,6 +15,16 @@ godot --headless res://tests/test_runner.tscn
 - `gdlint` and `gdformat` come from `gdtoolkit` (`pip install gdtoolkit`); config lives in `.gdlintrc` and `.editorconfig`.
 - `tests/test_runner.tscn` auto-discovers every `test_*` method in `TEST_SUITES` and exits `0` on pass, `1` on failure.
 - Add new test suites to `TEST_SUITES` in `tests/test_runner.gd` and extend `RefCounted` with `reset_failures()` / `failures`.
+- Missing tools in a Linux/cloud VM? Run `bash scripts/setup-env.sh` (also invoked automatically via `.agents/environment.json`).
+
+## Headless Movie Maker Rendering (Linux / Cloud VM)
+
+`--headless` uses Godot's `Dummy` display driver and cannot capture frames. Render Movie Maker clips under Xvfb with Mesa Lavapipe software Vulkan (`scripts/setup-env.sh` installs `xvfb`, `mesa-vulkan-drivers`, and `ffmpeg`):
+
+```bash
+xvfb-run -a -s "-screen 0 1920x1080x24" godot --write-movie output/render.avi --fixed-fps 30 --quit-after 450
+ffmpeg -y -i output/render.avi -c:v libx264 -preset medium -crf 18 -c:a aac -b:a 192k -movflags +faststart -pix_fmt yuv420p output/render.mp4
+```
 
 ## Architecture & Scene Signal Flow
 

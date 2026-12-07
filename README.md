@@ -20,6 +20,16 @@ A Godot 4.7 falling-notes piano visualizer with MIDI parsing, synchronized audio
 2. Open `project.godot` in Godot 4.7+ and run the main scene (`render.tscn`).
 3. To pick a MIDI file via file dialog, run `settings.tscn`.
 
+### Automated Linux / Cloud Environment Setup
+
+On Ubuntu/Debian (or automatically in Antigravity via `.agents/environment.json`), run:
+
+```bash
+bash scripts/setup-env.sh
+```
+
+This idempotently installs Godot `4.7.2`, `gdtoolkit` (`gdlint`/`gdformat`), `git-lfs`, `ffmpeg`, `xvfb`, and Mesa Vulkan drivers (Lavapipe), pulls Git LFS assets, and imports the Godot project.
+
 ## Architecture
 
 | Component | Responsibility |
@@ -52,6 +62,10 @@ gdlint .
 
 1. Configure `movie_writer/movie_file` in [Project Settings](./project.godot) (defaults to `res://output/output.avi`; use `res://output/output.png` for lossless PNG frame captures).
 2. Run Godot with Movie Maker enabled (`--write-movie output/output.avi` or via the editor Movie Maker button). Nodes in the `hidden_from_movie` group (`HUD`, `DebugMenu`) are automatically removed.
+   - On headless Linux/cloud VMs (no physical display), wrap Godot with `xvfb-run`:
+     ```bash
+     xvfb-run -a -s "-screen 0 1920x1080x24" godot --write-movie output/output.avi --fixed-fps 30 --quit-after 450
+     ```
 3. Convert with `ffmpeg`:
    - PNG frames to high-quality `.mp4`:
      ```bash
