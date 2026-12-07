@@ -1,45 +1,85 @@
-[gd_scene load_steps=6 format=3 uid="uid://by4d7g8tc2moi"]
+[gd_scene load_steps=14 format=3 uid="uid://by4d7g8tc2moi"]
 
-[sub_resource type="Curve" id="Curve_b0csi"]
-_data = [Vector2(0, 0.8567493), 0.0, -0.017499922, 0, 0, Vector2(1, 0), -3.9551916, 0.0, 0, 0]
-point_count = 2
+[ext_resource type="Shader" uid="uid://ce6wkjg0u6q1u" path="res://shaders/fire_trail.gdshader" id="1_trail"]
 
-[sub_resource type="CurveTexture" id="CurveTexture_8j74a"]
-curve = SubResource("Curve_b0csi")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fire_trail"]
+shader = ExtResource("1_trail")
 
-[sub_resource type="Gradient" id="Gradient_er5m3"]
-colors = PackedColorArray(0.7756481, 0.26932254, 2.0214916e-06, 1, 1, 1, 0, 1)
+[sub_resource type="Gradient" id="Gradient_white"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_5kthr"]
-gradient = SubResource("Gradient_er5m3")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ribbon"]
+gradient = SubResource("Gradient_white")
+width = 24
+height = 64
+
+[sub_resource type="Curve" id="Curve_alpha"]
+_data = [Vector2(0, 0), 0.0, 12.0, 0, 0, Vector2(0.08, 0.95), 0.0, 0.0, 0, 0, Vector2(0.65, 0.78), -0.45, -0.45, 0, 0, Vector2(1, 0), -2.6, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_alpha"]
+curve = SubResource("Curve_alpha")
+
+[sub_resource type="Gradient" id="Gradient_fire_color"]
+offsets = PackedFloat32Array(0, 0.16, 0.42, 0.74, 1)
+colors = PackedColorArray(1, 0.98, 0.85, 1, 1, 0.78, 0.18, 1, 1, 0.4, 0.06, 0.95, 0.82, 0.14, 0.08, 0.6, 0.25, 0.04, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fire_color"]
+gradient = SubResource("Gradient_fire_color")
+
+[sub_resource type="Curve" id="Curve_scale"]
+_data = [Vector2(0, 0.65), 0.0, 2.6, 0, 0, Vector2(0.18, 1), 0.0, -0.35, 0, 0, Vector2(0.65, 0.65), -0.7, -0.7, 0, 0, Vector2(1, 0.15), -1.2, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_scale"]
+curve = SubResource("Curve_scale")
+
+[sub_resource type="Curve" id="Curve_turb_life"]
+_data = [Vector2(0, 0.2), 0.0, 2.5, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_turb_life"]
+curve = SubResource("Curve_turb_life")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d5vvg"]
-lifetime_randomness = 0.2
+resource_local_to_scene = true
+lifetime_randomness = 0.35
 emission_shape = 3
-emission_box_extents = Vector3(10, 1, 1)
+emission_box_extents = Vector3(10, 2, 1)
 direction = Vector3(0, -1, 0)
-spread = 0.0
-initial_velocity_min = 200.0
-initial_velocity_max = 500.0
-gravity = Vector3(0, -500, 0)
-scale_min = 1.5
-scale_max = 3.0
-color_ramp = SubResource("GradientTexture1D_5kthr")
-alpha_curve = SubResource("CurveTexture_8j74a")
-hue_variation_min = -0.07000002
-hue_variation_max = 0.06999998
+spread = 10.0
+initial_velocity_min = 220.0
+initial_velocity_max = 420.0
+gravity = Vector3(0, -380, 0)
+scale_min = 0.4
+scale_max = 1.05
+scale_curve = SubResource("CurveTexture_scale")
+color_ramp = SubResource("GradientTexture1D_fire_color")
+alpha_curve = SubResource("CurveTexture_alpha")
+hue_variation_min = -0.06
+hue_variation_max = 0.06
 turbulence_enabled = true
-turbulence_noise_scale = 9.664
-turbulence_noise_speed = Vector3(0, 1, 0)
+turbulence_noise_strength = 1.4
+turbulence_noise_scale = 10.0
+turbulence_noise_speed = Vector3(0, 0.7, 0.35)
+turbulence_noise_speed_random = 0.15
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.06
+turbulence_influence_over_life = SubResource("CurveTexture_turb_life")
 
 [node name="FireParticles" type="GPUParticles2D"]
+material = SubResource("ShaderMaterial_fire_trail")
 emitting = false
-amount = 500
-amount_ratio = 0.5
-lifetime = 2.0
+amount = 24
+texture = SubResource("GradientTexture2D_ribbon")
+lifetime = 1.85
 one_shot = true
-explosiveness = 0.8
+explosiveness = 0.55
+randomness = 0.3
 fixed_fps = 60
-fract_delta = false
-visibility_rect = Rect2(-225, -650, 450, 650)
+visibility_rect = Rect2(-350, -650, 700, 650)
+trail_enabled = true
+trail_lifetime = 0.55
+trail_sections = 14
+trail_section_subdivisions = 6
 process_material = SubResource("ParticleProcessMaterial_d5vvg")

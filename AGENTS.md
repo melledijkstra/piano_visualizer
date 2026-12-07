@@ -26,6 +26,8 @@ xvfb-run -a -s "-screen 0 1920x1080x24" godot --write-movie output/render.avi --
 ffmpeg -y -i output/render.avi -c:v libx264 -preset medium -crf 18 -c:a aac -b:a 192k -movflags +faststart -pix_fmt yuv420p output/render.mp4
 ```
 
+- **Visual change evidence (remote / Antigravity sessions):** After any visual change (particles, shaders, notes, keyboard, layout), always generate a before/after PNG, animated GIF, and MP4 clip via Movie Maker + `ffmpeg`, present them as a user-facing artifact, and attach them to the PR by pushing media to the orphan `pr-previews` branch (`pr<N>/...`) and embedding the `raw.githubusercontent.com` / `?raw=true` links in the PR body.
+
 ## Architecture & Scene Signal Flow
 
 Runtime orchestration is wired via signals in `render.tscn` (the main scene, `uid://cnsjr0nnq4dun`):
